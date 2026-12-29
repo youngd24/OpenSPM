@@ -5,7 +5,7 @@ What OpenSPM should do next. An ID stays with its item and is never reused. Prio
 | ID | Priority | Item | Status |
 |---|---|---|---|
 | 1 | High | [Back up to a file](#1-back-up-to-a-file) | Planned |
-| 2 | High | [Back up to the memory card](#2-back-up-to-the-memory-card) | Planned |
+| 2 | Medium | [Back up to the memory card](#2-back-up-to-the-memory-card) | Planned |
 
 Facts marked "guide" below are from the Release 6.1 system programming guide and have not been tried with OpenSPM.
 
@@ -28,7 +28,7 @@ Done when: OpenSPM saves a backup file that WinSPM accepts as its own.
 
 ## 2. Back up to the memory card
 
-Have the system write a backup to the memory card in the processor module. On the console this is System, then Back/Restore, then Backup. WinSPM asks for a file name.
+Have the system write a backup to the memory card in the processor module. On the console this is System, then Back/Restore, then Backup. WinSPM asks for a file name. It ranks below item 1 because a copy kept off the system is the safer one.
 
 What we know (guide):
 
