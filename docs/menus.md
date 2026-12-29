@@ -15,7 +15,18 @@ Read from a Merlin Legend, release 6.1 V11.1 in Hybrid/PBX mode, by opening each
 - **Sys Program** first shows "System Set-up: Review and Exit" (type, mode, operators). Exit there (F5) leads to System Programming.
 - **Print Opts:** SMDR Port (F1), PC Port (F2), Exit (F5).
 - **Language:** English (F1), French (F2), Spanish (F3), Exit (F5).
-- Maintenance, Backup, Restore, Boards, Pass-Thru, Password and Monitor were not walked.
+- Backup, Restore, Boards, Pass-Thru, Password and Monitor were not walked.
+
+## Maintenance
+
+Only the way to the inventory has been walked.
+
+| Menu | Items |
+|---|---|
+| Maintenance | System (F1), Slot (F2), Port (F3), Exit (F5) |
+| Maintenance, System | Status (F1), Error Log (F2), Inventory (F3), Access Log (F4), Upgrd/Instll (F6), MW LP Update (F7), Exit (F5) |
+
+Inventory opens on the processor, whose screen shows the release and version, such as `LEGEND 6.1 V11.1`. Upgrd/Instll is next to it: leave it alone.
 
 ## System Programming
 

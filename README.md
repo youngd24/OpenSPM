@@ -13,6 +13,7 @@ The Legend is still a good phone system. The hard part today is finding somethin
 | Task | State |
 |---|---|
 | Fetch the system's printed reports as text files | Works |
+| Show the software version | Works |
 | Back up the programming to a file | [Planned](ROADMAP.md#1-back-up-to-a-file); the [protocol](docs/protocol.md#backup) is worked out |
 | Back up to the memory card | [Planned](ROADMAP.md#2-back-up-to-the-memory-card) |
 
@@ -26,7 +27,7 @@ It is early. It has been tried on one Merlin Legend, release 6.1 V11.1, Hybrid/P
 
 This is an MLX-20L, the 34-button telephone that WinSPM emulates on screen: 14 buttons around the display and 20 line buttons. OpenSPM presses buttons on it too, one byte at a time over the serial line, and reads what the display would show.
 
-It presses only Sys Program, Exit, More, Print, the report's name and Menu, finds each by the word on the screen, and stops if the word is not there.
+To fetch reports it presses only Sys Program, Exit, More, Print, the report's name and Menu; to read the version, Maintenance, System, Inventory and Menu. It finds each by the word on the screen, and stops if the word is not there.
 
 ## What you need
 
@@ -37,9 +38,10 @@ It presses only Sys Program, Exit, More, Print, the report's name and Menu, find
 
 ## Use
 
-Run it on the machine with the cable. `openspm.py` has one subcommand so far, `get-reports`.
+Run it on the machine with the cable. `openspm.py` has two subcommands: `get-reports`, and `get-sysversion` (or `--get-sysversion`), which logs on, shows the software version and logs off. The second makes a quick check that the cable and system work.
 
 ```
+python3 openspm.py --get-sysversion
 python3 openspm.py get-reports --list
 python3 openspm.py get-reports "Dial Plan"
 python3 openspm.py get-reports --system office All
@@ -48,7 +50,7 @@ python3 openspm.py get-reports --system office All
 | Option | Environment | Default | Means |
 |---|---|---|---|
 | `--port` | `SPM_PORT` | `/dev/ttyUSB0` | the serial port |
-| `--system` | `SPM_SYSTEM` | `legend` | your name for the phone system |
+| `--system` | `SPM_SYSTEM` | `legend` | folder name that keeps one system's reports apart from another's; `--port` picks the system you talk to |
 | `--data` | `SPM_DATA` | `~/merlin-reports` | where reports are saved |
 
 Large reports take many minutes, and All can take hours: fetch the sections you need instead. A report is written to `<name>.partial` as it arrives and becomes `<name>.txt` when complete. If the run is interrupted, the script presses Exit to stop the printing and logs off.

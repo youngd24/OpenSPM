@@ -67,8 +67,29 @@ class Console:
         self.port.read(first=2.0)
 
 
+STOPS = (signal.SIGINT, signal.SIGTERM, signal.SIGHUP)
+
+
+def _tell(text):
+    """say(), from a signal handler, where the terminal may be busy or gone."""
+    with contextlib.suppress(OSError, RuntimeError):
+        say('\n' + text)
+
+
+def _handle(handler):
+    """Use this for every way of being stopped; return what was used before."""
+    return {number: signal.signal(number, handler) for number in STOPS}
+
+
+def _wait(number, frame):
+    _tell('Still logging off, please wait...')
+
+
 def _stopped(number, frame):
-    raise SystemExit('stopped')
+    # From here on only clean up: a second Ctrl-C must not cut that off.
+    _handle(_wait)
+    _tell('Stopping and logging off, please wait...')
+    raise KeyboardInterrupt
 
 
 @contextlib.contextmanager
@@ -78,8 +99,7 @@ def session(path):
     if users:
         say('note: %s is also open by %s, which may take bytes meant for us'
             % (path, ', '.join(users)))
-    signal.signal(signal.SIGTERM, _stopped)
-    signal.signal(signal.SIGHUP, _stopped)
+    before = _handle(_stopped)
     port = Port(path)
     try:
         console = Console(port)
@@ -89,6 +109,9 @@ def session(path):
             console.log_on()
             yield console
         finally:
+            _handle(_wait)
             console.log_off()
     finally:
         port.close()
+        for number, handler in before.items():
+            signal.signal(number, handler)

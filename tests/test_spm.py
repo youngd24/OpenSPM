@@ -1,11 +1,15 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Tests that need no phone system. Every byte here is made up."""
+import contextlib
+import io
 import os
+import signal
 import tempfile
 import unittest
 from unittest import mock
 
-from spm import SpmError, console, files, reports
+import openspm
+from spm import SpmError, console, files, inventory, reports
 from spm.screen import KEYS, LOG_OFF, MENU, Screen
 
 
@@ -61,6 +65,16 @@ class ScreenTest(unittest.TestCase):
         self.assertEqual(screen.title, 'SysProg/Main')
 
 
+class ArgumentsTest(unittest.TestCase):
+    def test_a_mistake_shows_the_examples(self):
+        for argv in ([], ['get-reports']):
+            said = io.StringIO()
+            with contextlib.redirect_stderr(said):
+                with self.assertRaises(SystemExit):
+                    openspm.arguments(argv)
+            self.assertIn('get-reports "Dial Plan"', said.getvalue())
+
+
 class SessionTest(unittest.TestCase):
     def test_a_failed_log_on_still_logs_off(self):
         port = FakePort()
@@ -74,6 +88,59 @@ class SessionTest(unittest.TestCase):
             with console.session('/dev/null'):
                 self.fail('should not have logged on')
         self.assertEqual(port.sent[-4:], [MENU, LOG_OFF, 0x0d, 'closed'])
+
+
+class InterruptTest(unittest.TestCase):
+    def test_ctrl_c_logs_off_and_a_second_one_does_not_stop_it(self):
+        port = FakePort()
+        port.read = lambda **wanted: row(0, b'SPM Main Menu', clear=True)
+        port.close = lambda: port.sent.append('closed')
+
+        def send(*data):
+            port.sent.extend(data)
+            if data == (MENU,):          # impatient, during the log off
+                os.kill(os.getpid(), signal.SIGINT)
+
+        port.send = send
+        before = signal.getsignal(signal.SIGINT)
+        with mock.patch.object(console, 'Port', return_value=port), \
+                mock.patch.object(console, 'others_using', return_value=[]), \
+                mock.patch.object(console, 'say') as said, \
+                mock.patch.object(console.time, 'sleep'), \
+                self.assertRaises(KeyboardInterrupt):
+            with console.session('/dev/null'):
+                os.kill(os.getpid(), signal.SIGINT)
+                self.fail('should have been interrupted')
+        self.assertEqual(port.sent[-4:], [MENU, LOG_OFF, 0x0d, 'closed'])
+        self.assertIn('Still logging off', said.call_args[0][0])
+        self.assertEqual(signal.getsignal(signal.SIGINT), before)
+
+
+def screen_of(title, *lines):
+    data = row(0, title, clear=True)
+    for number, text in enumerate(lines, 2):
+        data += row(number, text)
+    return data
+
+
+class VersionTest(unittest.TestCase):
+    def test_it_walks_by_word_to_the_processor_screen(self):
+        port = FakePort()
+        replies = [screen_of(b'Maintenance:', b'System', b'Slot', b'Port'),
+                   screen_of(b'System:', b'Status      Upgrd/Instll',
+                             b'Error Log   MW LP Update', b'Inventory'),
+                   screen_of(b'System Inventory:      >', b'Board Processor',
+                             b'Hardware Vintage: 00', b'LEGEND 9.9 V1.2')]
+        port.read = lambda **wanted: replies.pop(0)
+        legend = console.Console(port)
+        legend.screen.draw(screen_of(b'SPM Main Menu',
+                                     b'Sys Program  Maintenance'))
+        self.assertEqual(inventory.version(legend), 'LEGEND 9.9 V1.2')
+        self.assertEqual(port.sent, [KEYS[6], KEYS[1], KEYS[3]])
+
+    def test_the_option_spelling_is_accepted(self):
+        for argv in (['get-sysversion'], ['--get-sysversion', '--port', 'x']):
+            self.assertIs(openspm.arguments(argv).run, openspm.get_sysversion)
 
 
 class ReportTest(unittest.TestCase):
