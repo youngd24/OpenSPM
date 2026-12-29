@@ -1,5 +1,7 @@
 # Standard SPM on the wire
 
+This file is only for what goes over the wire: the bytes, who sends them, and how they are framed. What menus, screens and reports mean belongs in [menus.md](menus.md) and [reports.md](reports.md). Some of that is still here and is to be moved.
+
 Seen between WinSPM 9.0 and a Merlin Legend, release 6.1 V11.1 in Hybrid/PBX mode. Byte values are hex.
 
 The PC is a dumb copy of the system programming console: it sends one byte per button, and the Legend sends back what the console would show. 2400 baud, 8 data bits, no parity, 1 stop bit, no flow control.

@@ -1,6 +1,26 @@
 # What we have learned about the reports
 
-From one Merlin Legend, release 6.1 V11.1, Sizes on your system will differ.
+From one Merlin Legend, release 6.1 V11.1. Sizes on your system will differ.
+
+## Every report on the Print menu
+
+As listed on the version tested: Merlin Legend release 6.1 V11.1, Hybrid/PBX. Other releases may differ.
+
+There are 27 choices on three pages: All, and 26 single reports. The names are as the screen shows them.
+
+| Page 1 | Page 2 | Page 3 |
+|---|---|---|
+| All | AllowList | GrpCoverage |
+| SysSet-up | AllowListTo | Grp Calling |
+| Dial Plan | DisallowLst | NightServce |
+| Labels | DisallowTo | Call Pickup |
+| Trunk Info | ARS | Error Log |
+| T1 Info | Ext Direct | Auth Code |
+| PRI Info | Sys Direct | BRI Info |
+| RmoteAccess | Group Page | NonLcl UDP |
+| Oper Info | Ext Info | Service Obs |
+
+`get_reports.py --list` reads the names from your system. Trunk Info and Ext Info ask a question first; see [Not handled yet](#not-handled-yet).
 
 ## Fetch sections, not All
 
