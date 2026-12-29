@@ -1,6 +1,6 @@
 # Standard SPM on the wire
 
-This file is only for what goes over the wire: the bytes, who sends them, and how they are framed. What menus, screens and reports mean belongs in [menus.md](menus.md) and [reports.md](reports.md). Some of that is still here and is to be moved.
+This file is only for what goes over the wire: the bytes, who sends them, and how they are framed. What the menus, reports and backups mean belongs in [menus.md](menus.md), [reports.md](reports.md) and [backup.md](backup.md).
 
 Seen between WinSPM 9.0 and a Merlin Legend, release 6.1 V11.1 in Hybrid/PBX mode. Byte values are hex.
 
@@ -41,7 +41,7 @@ The display is 7 rows of 24 characters. Rows are numbered `10` to `16`. The attr
 
 ## Reports
 
-Print (System Programming, More, F3) sends a report back over this port when Print Opts is set to PC Port. Seen with the Dial Plan report:
+A report chosen on the Print menu comes back over this port when Print Opts is set to PC Port. Seen with the Dial Plan report:
 
 | Who | Sends | Meaning |
 |---|---|---|
@@ -54,9 +54,7 @@ Print (System Programming, More, F3) sends a report back over this port when Pri
 
 The Exit button (`f2`) during the report stops it, with no `ESC P 3`. The report can hold form feeds, tabs and runs of NUL padding; see [reports.md](reports.md).
 
-Dial Plan was 10,961 characters in 221 lines and took about two minutes, so the Legend sends more slowly than the line could carry. The All report can take 10 to 15 minutes. Lines start with a carriage return (most with `0d 41`, "A" after it) and end with a line feed.
-
-The Print menu has three pages; the top line ending in `>` means More leads to another. Page 1: All, SysSet-up, Dial Plan, Labels, Trunk Info, T1 Info, PRI Info, RmoteAccess, Oper Info. Page 2: AllowList, AllowListTo, DisallowLst, DisallowTo, ARS, Ext Direct, Sys Direct, Group Page, Ext Info. Page 3: GrpCoverage, Grp Calling, NightServce, Call Pickup, Error Log, Auth Code, BRI Info, NonLcl UDP, Service Obs.
+Lines in a report start with a carriage return (most with `0d 41`, "A" after it) and end with a line feed.
 
 ## Backup
 
@@ -72,11 +70,11 @@ Backup (F2 on the main menu) sends the programming to the PC with XMODEM. Seen o
 | Legend | `1b 42 33` (`ESC B 3`) | backup done |
 | PC | `1b 42 34 0d` (`ESC B 4`) | received; the main menu comes back. WinSPM sent this when OK was clicked on "Backup complete" |
 
-It was 72,448 bytes in 566 blocks, none resent, in just under 6 minutes. The guide says backups from release 1.1 are compressed, but this one was not: the posted messages read as plain text in it, and zlib takes it to 2,822 bytes. Treat a backup as holding passwords and codes. Going straight to the transfer, the Legend offered no choice of the memory card.
+It was 72,448 bytes in 566 blocks, none resent, in just under 6 minutes.
 
 ## Buttons
 
-The names are WinSPM's. F1 to F5 sit beside display rows 3 to 7 on the left, F6 to F10 on the right, and select the word beside them.
+The names are WinSPM's. What each soft key selects is in [menus.md](menus.md).
 
 | Button | Byte | Button | Byte |
 |---|---|---|---|

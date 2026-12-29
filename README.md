@@ -66,6 +66,7 @@ Quit every program that has the port open, turn the system off, wait a few secon
 
 - [ROADMAP.md](ROADMAP.md): what is planned next.
 - [docs/reports.md](docs/reports.md): report sizes, which are worth fetching regularly, and what we learned fetching them.
+- [docs/backup.md](docs/backup.md): what is in a backup file.
 - [docs/protocol.md](docs/protocol.md): what goes over the serial line, and the byte for each button.
 - [docs/menus.md](docs/menus.md): the programming menus.
 

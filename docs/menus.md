@@ -1,6 +1,6 @@
 # Programming menus
 
-Read from a Merlin Legend, release 6.1 V11.1 in Hybrid/PBX mode, by opening each menu and backing out. The key is the WinSPM soft key that selects the word; bytes are in [protocol.md](protocol.md). A second or third page is reached with More.
+Read from a Merlin Legend, release 6.1 V11.1 in Hybrid/PBX mode, by opening each menu and backing out. The key is the WinSPM soft key that selects the word; bytes are in [protocol.md](protocol.md). F1 to F5 sit beside display rows 3 to 7 on the left, F6 to F10 on the right. A second or third page is reached with More, and a title ending in `>` has one.
 
 ## Main menu
 
@@ -28,6 +28,8 @@ Read from a Merlin Legend, release 6.1 V11.1 in Hybrid/PBX mode, by opening each
 | F5 | Exit | F10 | NightSrvce |
 
 Second page: Labeling, Data, Print, Cntr-Prg (F1 to F4), Language (F6), Exit (F5).
+
+**Print**, on the second page (F3), has three pages of reports; they are listed in [reports.md](reports.md#every-report-on-the-print-menu).
 
 ## One level down
 
