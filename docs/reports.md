@@ -1,12 +1,12 @@
 # What we have learned about the reports
 
-From one Merlin Legend, release 6.1 V11.1, with 200 extensions, each with an adjunct number. Sizes on your system will differ.
+From one Merlin Legend, release 6.1 V11.1, Sizes on your system will differ.
 
 ## Fetch sections, not All
 
 The Legend produces a report slowly: about 80 to 100 characters a second, though the line could carry about 240. WinSPM gets the same speed, so the limit is the Legend.
 
-All is every section one after another, and Extension Information is most of it. It lists each extension and then its adjunct, about 7,000 characters for the pair. On a 200-extension system that comes to roughly 1.4 million characters, or more than four hours (estimated: we stopped after half an hour).
+All is every section one after another, and Extension Information is most of it. It lists each extension and then its adjunct, about 7,000 characters for the pair. It lists all 200 extensions the system has numbers for, whether or not there is hardware behind them: on ours, 49 of the first 57 entries were UNEQUIPPED. That comes to roughly 1.4 million characters, or more than four hours (estimated: we stopped after half an hour). A small system is likely to take just as long.
 
 Fetching the sections you need costs no more per character, but you skip what you don't need, and a failure costs only that section.
 
@@ -31,6 +31,20 @@ Times are for download only, at about 85 characters a second. Add about 15 secon
 | System Directory | 200 | a few seconds |
 | Group Paging | 20 | a few seconds |
 | Extension Information | about 1,400,000 | 4 hours or more |
+
+The reports on the third page of the Print menu, each fetched on its own and timed. One run for all nine took under five minutes.
+
+| Print menu name | Characters | Time |
+|---|---|---|
+| GrpCoverage (nothing programmed) | 35 | 7 seconds |
+| Grp Calling (nothing programmed) | 41 | 7 seconds |
+| Call Pickup (nothing programmed) | 26 | 7 seconds |
+| Auth Code | 142 | 8 seconds |
+| BRI Info | 332 | 10 seconds |
+| NightServce | 1,300 | half a minute |
+| Service Obs | 2,300 | 40 seconds |
+| NonLcl UDP | 7,400 | 75 seconds |
+| Error Log | 10,600 | 75 seconds |
 
 ## Which to fetch regularly
 
