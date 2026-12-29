@@ -48,6 +48,8 @@ Print (System Programming, More, F3) sends a report back over this port when Pri
 | Legend | `ESC P 3`, a tone, then the Print menu | end of report |
 | PC | `ESC P 4` | received |
 
+The Exit button (`f2`) during the report stops it, with no `ESC P 3`. The report can hold form feeds, tabs and runs of NUL padding; see [reports.md](reports.md).
+
 Dial Plan was 10,961 characters in 221 lines and took about two minutes, so the Legend sends more slowly than the line could carry. The All report can take 10 to 15 minutes. Lines start with a carriage return (most with `0d 41`, "A" after it) and end with a line feed.
 
 The Print menu has three pages; the top line ending in `>` means More leads to another. Page 1: All, SysSet-up, Dial Plan, Labels, Trunk Info, T1 Info, PRI Info, RmoteAccess, Oper Info. Page 2: AllowList, AllowListTo, DisallowLst, DisallowTo, ARS, Ext Direct, Sys Direct, Group Page, Ext Info. Page 3: GrpCoverage, Grp Calling, NightServce, Call Pickup, Error Log, Auth Code, BRI Info, NonLcl UDP, Service Obs.

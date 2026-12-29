@@ -17,6 +17,9 @@ See protocol.md for what goes over the line.
 It presses only Sys Program, Exit, More, Print, the report's name and Menu,
 each found by its word on the screen, and stops if the word is not there.
 Nothing else may be using the port, and Print Opts must be set to PC Port.
+
+A report is written to <name>.partial as it arrives, then saved as <name>.txt.
+If the run is interrupted, it presses Exit to stop the printing and logs off.
 """
 import argparse
 import json
@@ -24,6 +27,7 @@ import os
 import re
 import select
 import shlex
+import signal
 import subprocess
 import sys
 import time
@@ -172,7 +176,40 @@ class Legend:
                 names += [w for w in words if w not in ('', 'Exit')]
         return names
 
-    def report(self, name):
+    def stop_print(self):
+        """Press Exit on the progress screen and wait for the line to hush."""
+        self.send(KEYS[5])
+        end = time.time() + 30
+        while time.time() < end and select.select([self.fd], [], [], 3)[0]:
+            os.read(self.fd, 4096)
+
+    def receive(self, name, keep):
+        """The bytes of a report, handed to keep() as they come in."""
+        got, sent, started = bytearray(), 0, time.time()
+        told = flushed = 0
+        try:
+            while got.find(b'\x1bP3', max(0, len(got) - 8192)) < 0:
+                if not select.select([self.fd], [], [], 60)[0]:
+                    raise SystemExit('%s: nothing for 60 s after %d characters'
+                                     % (name, len(got)))
+                got += os.read(self.fd, 4096)
+                if len(got) - sent >= 500 or time.time() - flushed > 5:
+                    keep(bytes(got[sent:]), sent == 0)
+                    sent, flushed = len(got), time.time()
+                if time.time() - told > 30:
+                    told = time.time()
+                    say('  %s: %d characters, %d s'
+                        % (name, len(got), told - started))
+        except BaseException:
+            try:
+                keep(bytes(got[sent:]), sent == 0)
+            except OSError:
+                pass        # the other end of ssh has gone
+            self.stop_print()
+            raise
+        return bytes(got)
+
+    def report(self, name, keep):
         for _ in self.pages():
             key = self.find(name)
             if key is not None:
@@ -185,17 +222,9 @@ class Legend:
             raise SystemExit('the system did not offer the report')
         self.draw(offered + self.read())
         self.send(0x1b, ord('P'), ord('2'))
-        got, started, told = bytearray(), time.time(), 0
-        while b'\x1bP3' not in got:
-            if not select.select([self.fd], [], [], 60)[0]:
-                raise SystemExit('%s: nothing for 60 s after %d characters'
-                                 % (name, len(got)))
-            got += os.read(self.fd, 4096)
-            if time.time() - told > 30:
-                told = time.time()
-                say('  %s: %d characters, %d s'
-                    % (name, len(got), told - started))
-        body, rest = bytes(got).split(b'\x1bP3', 1)
+        started = time.time()
+        got = self.receive(name, keep)
+        body, rest = got.split(b'\x1bP3', 1)
         self.draw(rest + self.read())
         self.send(0x1b, ord('P'), ord('4'))
         self.draw(self.read(first=3.0))
@@ -205,8 +234,9 @@ class Legend:
 
 
 def plain(body):
-    """The report as text, without the CR "A" each line starts with."""
-    text = re.sub(rb'(^|\n)\r+A', rb'\1', body)
+    """The report as text: no padding, and no CR "A" at the start of lines."""
+    text = body.replace(b'\0', b'')
+    text = re.sub(rb'(^|\n|\x0c)\r+A', rb'\1', text)
     text = text.replace(b'\r', b'')
     return text.decode('latin1')
 
@@ -232,6 +262,12 @@ def fetch(port, names, result):
     if users:
         say('note: %s is also open by %s, which may take bytes meant for us'
             % (port, ', '.join(users)))
+
+    def stopped(number, frame):
+        raise SystemExit('stopped')
+
+    signal.signal(signal.SIGTERM, stopped)
+    signal.signal(signal.SIGHUP, stopped)
     legend = Legend(port)
     try:
         legend.log_on()
@@ -241,7 +277,12 @@ def fetch(port, names, result):
                 result({'list': legend.report_names()})
                 return
             for name in names:
-                body = legend.report(name)
+
+                def keep(chunk, first, name=name):
+                    result({'part': name, 'first': first,
+                            'raw': chunk.decode('latin1')})
+
+                body = legend.report(name, keep)
                 result({'report': name, 'text': plain(body)})
         finally:
             legend.log_off()
@@ -254,10 +295,17 @@ def save(folder, result):
         print('\n'.join(result['list']))
         return
     os.makedirs(folder, exist_ok=True)
-    name = re.sub(r'[^A-Za-z0-9]+', '-', result['report'])
-    path = os.path.join(folder, name + '.txt')
-    with open(path, 'w', encoding='latin1', newline='\n') as f:
+    name = result.get('report') or result['part']
+    path = os.path.join(folder, re.sub(r'[^A-Za-z0-9]+', '-', name))
+    if 'part' in result:
+        with open(path + '.partial', 'wb' if result['first'] else 'ab') as f:
+            f.write(result['raw'].encode('latin1'))
+        return
+    with open(path + '.txt', 'w', encoding='latin1', newline='\n') as f:
         f.write(result['text'])
+    if os.path.exists(path + '.partial'):
+        os.remove(path + '.partial')
+    path += '.txt'
     lines = result['text'].count('\n')
     print('saved %s (%d lines)' % (path, lines), flush=True)
 

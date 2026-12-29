@@ -30,7 +30,9 @@ python3 get_reports.py --via user@linuxhost --system office All
 | `--system` | `SPM_SYSTEM` | `legend` | your name for the phone system |
 | `--data` | `SPM_DATA` | `~/merlin-reports` | where reports are saved |
 
-The line runs at 2400 baud, so large reports take many minutes.
+Large reports take many minutes, and All can take hours: fetch the sections you need instead. A report is written to `<name>.partial` as it arrives and becomes `<name>.txt` when complete. If the run is interrupted, the script presses Exit to stop the printing and logs off.
+
+Trunk Info and Ext Info ask a question before printing, which the script cannot answer yet.
 
 ## What it presses
 
@@ -40,8 +42,9 @@ The script acts as the programming console. It presses only Sys Program, Exit, M
 
 They describe your phone system in full and may include passwords and remote access codes. Keep them out of public places, this repo included.
 
-## Notes on the protocol
+## Notes
 
+- [docs/reports.md](docs/reports.md): report sizes, which are worth fetching regularly, and what we learned fetching them.
 - [docs/protocol.md](docs/protocol.md): what goes over the serial line, and the byte for each button.
 - [docs/menus.md](docs/menus.md): the programming menus.
 
