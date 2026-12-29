@@ -52,6 +52,10 @@ They describe your phone system in full and may include passwords and remote acc
 
 Worked out by watching the serial line. This project is not affiliated with or endorsed by Avaya, Lucent or AT&T.
 
+## If the system stops answering
+
+Quit every program that has the port open, turn the system off, wait a few seconds, and turn it on again. This drops all calls. Never do it during a backup or restore.
+
 ## License
 
 GPL-3.0-or-later. See [LICENSE](LICENSE).
