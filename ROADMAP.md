@@ -17,12 +17,13 @@ Download the system's programming and save it on the computer running OpenSPM, a
 What we know:
 
 - The system need not be idle, but extension programming is blocked while it runs (guide).
-- Backup files from Release 1.1 and later are compressed, about 70,000 to 85,000 bytes (guide). At 2400 baud that is at least 5 minutes.
+- It is XMODEM with a checksum, started with `ESC B 2` ([docs/protocol.md](docs/protocol.md#backup)).
+- One seen was 72,448 bytes and took just under 6 minutes. It was not compressed, although the guide says it would be.
 - Error logs are not part of a backup (guide).
 
 To find out:
 
-- What goes over the line. Reports are plain text; a backup is binary and may use a transfer protocol.
+- What the four bytes after `ESC B 1` mean.
 - Whether a file OpenSPM saves matches one WinSPM saves, and whether WinSPM accepts it.
 
 Done when: OpenSPM saves a backup file that WinSPM accepts as its own.
@@ -37,6 +38,7 @@ What we know (guide):
 - There are three manual file names, which can be renamed (1 to 11 characters), and two automatic ones, which cannot. The factory names include the month and day.
 - A name already in use is refused.
 - The system can also back up to the card on its own, daily or weekly.
+- On the one backup recorded, the main menu's Backup went straight to sending to the PC, with no choice of card. Possibly no card was fitted.
 
 To find out:
 

@@ -19,6 +19,8 @@ WinSPM adds keystrokes of its own: after connecting it presses its way to the ac
 
 Its "read data on connect" is the same thing: it walks the menus by sending button bytes and reads the screens. There is no separate data protocol.
 
+The system does not always answer `0d` with `ESC V`, for instance when a session is still open or was answered and never started. Its states are not fully understood. Seen on 2026-12-28: after a WinSPM Disconnect, `ESC l 0` brought the main menu with no `ESC V`, and WinSPM hung waiting; another time `ESC l 0` got nothing and `e3` brought the main menu. `e3`, then `e1 0d`, logs off.
+
 ## What the Legend sends
 
 Each item starts with `ESC` (`1b`).
@@ -53,6 +55,22 @@ The Exit button (`f2`) during the report stops it, with no `ESC P 3`. The report
 Dial Plan was 10,961 characters in 221 lines and took about two minutes, so the Legend sends more slowly than the line could carry. The All report can take 10 to 15 minutes. Lines start with a carriage return (most with `0d 41`, "A" after it) and end with a line feed.
 
 The Print menu has three pages; the top line ending in `>` means More leads to another. Page 1: All, SysSet-up, Dial Plan, Labels, Trunk Info, T1 Info, PRI Info, RmoteAccess, Oper Info. Page 2: AllowList, AllowListTo, DisallowLst, DisallowTo, ARS, Ext Direct, Sys Direct, Group Page, Ext Info. Page 3: GrpCoverage, Grp Calling, NightServce, Call Pickup, Error Log, Auth Code, BRI Info, NonLcl UDP, Service Obs.
+
+## Backup
+
+Backup (F2 on the main menu) sends the programming to the PC with XMODEM. Seen once, on 2026-12-28.
+
+| Who | Sends | Meaning |
+|---|---|---|
+| PC | `e7` | Backup |
+| Legend | `1b 42 31` (`ESC B 1`), then `05 19 02 4b` | a backup is ready; the four bytes are not understood |
+| PC | `1b 42 32` (`ESC B 2`), then `15` (NAK) | send it, XMODEM with a checksum |
+| Legend | blocks: `01`, number, 255 minus number, 128 bytes, 1-byte sum | the PC answers each with `06` |
+| Legend and PC | `04`, `15`, `04`, `06` | end of file |
+| Legend | `1b 42 33` (`ESC B 3`) | backup done |
+| PC | `1b 42 34 0d` (`ESC B 4`) | received; the main menu comes back. WinSPM sent this when OK was clicked on "Backup complete" |
+
+It was 72,448 bytes in 566 blocks, none resent, in just under 6 minutes. The guide says backups from release 1.1 are compressed, but this one was not: the posted messages read as plain text in it, and zlib takes it to 2,822 bytes. Treat a backup as holding passwords and codes. Going straight to the transfer, the Legend offered no choice of the memory card.
 
 ## Buttons
 

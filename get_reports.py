@@ -53,7 +53,9 @@ class Legend:
         self.lines = self.modem(termios.TIOCMGET)
         raw = [0, 0, termios.CS8 | termios.CREAD | termios.CLOCAL, 0,
                termios.B2400, termios.B2400, list(self.saved[6])]
-        raw[6][termios.VMIN], raw[6][termios.VTIME] = 0, 0
+        # Not 0: another program holding the port, such as a VM, would
+        # read nothing, take it for a hang-up and stop listening.
+        raw[6][termios.VMIN], raw[6][termios.VTIME] = 1, 0
         termios.tcsetattr(self.fd, termios.TCSANOW, raw)
         on = termios.TIOCM_DTR | termios.TIOCM_RTS
         self.modem(termios.TIOCMSET, self.lines | on)
@@ -70,6 +72,13 @@ class Legend:
         self.termios.tcsetattr(self.fd, self.termios.TCSADRAIN, self.saved)
         os.close(self.fd)
 
+    def take(self):
+        """What has arrived, or nothing if another program got it."""
+        try:
+            return os.read(self.fd, 4096)
+        except BlockingIOError:
+            return b''
+
     def send(self, *data):
         os.write(self.fd, bytes(data))
 
@@ -80,7 +89,7 @@ class Legend:
         while True:
             if not select.select([self.fd], [], [], wait)[0]:
                 return bytes(got)
-            got += os.read(self.fd, 4096)
+            got += self.take()
             wait = quiet
             if until and until in got:
                 return bytes(got)
@@ -131,11 +140,14 @@ class Legend:
             self.send(0x0d)
             if b'\x1bV' in self.read(quiet=1.0, first=4.0):
                 break
-        else:
+        # Silence can also mean a session is still open, or was answered and
+        # never started, so try ESC l 0 anyway. It does not always help.
+        self.send(0x1b, ord('l'), ord('0'))
+        reply = self.read()
+        if not reply:
             raise SystemExit('no answer: is the system powered, '
                              'and WinSPM disconnected?')
-        self.send(0x1b, ord('l'), ord('0'))
-        self.draw(self.read())
+        self.draw(reply)
         self.expect('SPM Main Menu')
 
     def log_off(self):
@@ -181,7 +193,7 @@ class Legend:
         self.send(KEYS[5])
         end = time.time() + 30
         while time.time() < end and select.select([self.fd], [], [], 3)[0]:
-            os.read(self.fd, 4096)
+            self.take()
 
     def receive(self, name, keep):
         """The bytes of a report, handed to keep() as they come in."""
@@ -192,7 +204,7 @@ class Legend:
                 if not select.select([self.fd], [], [], 60)[0]:
                     raise SystemExit('%s: nothing for 60 s after %d characters'
                                      % (name, len(got)))
-                got += os.read(self.fd, 4096)
+                got += self.take()
                 if len(got) - sent >= 500 or time.time() - flushed > 5:
                     keep(bytes(got[sent:]), sent == 0)
                     sent, flushed = len(got), time.time()
