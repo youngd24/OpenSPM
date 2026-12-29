@@ -1,0 +1,4 @@
+# Fetched reports are a phone system's full configuration, access codes and all.
+merlin-reports/
+reports/
+__pycache__/
