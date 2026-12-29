@@ -8,6 +8,8 @@ So far it does one thing: it fetches the system's printed reports and saves them
 
 Early. Tried on one Merlin Legend, release 6.1 V11.1, Hybrid/PBX. A Dial Plan report fetched this way was identical to what WinSPM 9.0 received. It has been run from Windows with `--via` a Linux host; running it directly on Linux is untested, and so is the Merlin Magix.
 
+What is planned next is in [ROADMAP.md](ROADMAP.md).
+
 ## What you need
 
 - A serial cable from a Linux machine to the Legend's Admin port (a 355A adapter and a USB serial cable work).
