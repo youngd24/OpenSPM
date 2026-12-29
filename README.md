@@ -16,7 +16,7 @@ The Legend is still a good phone system. The hard part today is finding somethin
 | Back up the programming to a file | [Planned](ROADMAP.md#1-back-up-to-a-file); the [protocol](docs/protocol.md#backup) is worked out |
 | Back up to the memory card | [Planned](ROADMAP.md#2-back-up-to-the-memory-card) |
 
-It is early. It has been tried on one Merlin Legend, release 6.1 V11.1, Hybrid/PBX, where a Dial Plan report fetched this way was identical to what WinSPM 9.0 received. It has been run from Windows with `--via` a Linux host; running it directly on Linux is untested, and so is the Merlin Magix.
+It is early. It has been tried on one Merlin Legend, release 6.1 V11.1, Hybrid/PBX, where a Dial Plan report fetched this way was identical to what WinSPM 9.0 received. It runs on Linux; the Merlin Magix is untested.
 
 ## The console it pretends to be
 
@@ -37,22 +37,27 @@ It presses only Sys Program, Exit, More, Print, the report's name and Menu, find
 
 ## Use
 
+Run it on the machine with the cable. `openspm.py` has one subcommand so far, `get-reports`.
+
 ```
-python3 get_reports.py --list
-python3 get_reports.py "Dial Plan"
-python3 get_reports.py --via user@linuxhost --system office All
+python3 openspm.py get-reports --list
+python3 openspm.py get-reports "Dial Plan"
+python3 openspm.py get-reports --system office All
 ```
 
 | Option | Environment | Default | Means |
 |---|---|---|---|
 | `--port` | `SPM_PORT` | `/dev/ttyUSB0` | the serial port |
-| `--via` | `SPM_VIA` | | ssh to the Linux host with the cable |
 | `--system` | `SPM_SYSTEM` | `legend` | your name for the phone system |
 | `--data` | `SPM_DATA` | `~/merlin-reports` | where reports are saved |
 
 Large reports take many minutes, and All can take hours: fetch the sections you need instead. A report is written to `<name>.partial` as it arrives and becomes `<name>.txt` when complete. If the run is interrupted, the script presses Exit to stop the printing and logs off.
 
 Trunk Info and Ext Info ask a question before printing, which the script cannot answer yet.
+
+## Working on it
+
+The tests need no phone system: `python3 -m unittest`. The code that talks to the Legend is in `spm/`, ready for the next subcommand to use.
 
 ## Your reports are sensitive
 

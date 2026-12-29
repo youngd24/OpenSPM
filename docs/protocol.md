@@ -31,7 +31,7 @@ Each item starts with `ESC` (`1b`).
 |---|---|---|
 | `ESC A` | `00 row 00 13 attr text 00` | clear the display and write a row |
 | `ESC a` | the same | write a row |
-| `ESC N` | `00 row 00 13`, then cells of `13 attr` + 6 characters | a row in four cells |
+| `ESC N` | `00 row 00 13 attr`, then cells of `13 attr` + 6 characters | a row in four cells |
 | `ESC L` | `01` `b01Gof`, `01` `b01Rof` | line lights: button 1, green off, red off |
 | `ESC F` | `2` 00 | that button does nothing here |
 | `ESC F` | `4OFF Tone` 00 | a tone or status; meaning not known |

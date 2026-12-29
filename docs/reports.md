@@ -20,7 +20,7 @@ There are 27 choices on three pages: All, and 26 single reports. The names are a
 | RmoteAccess | Group Page | NonLcl UDP |
 | Oper Info | Ext Info | Service Obs |
 
-`get_reports.py --list` reads the names from your system. Trunk Info and Ext Info ask a question first; see [Not handled yet](#not-handled-yet).
+`openspm.py get-reports --list` reads the names from your system. Trunk Info and Ext Info ask a question first; see [Not handled yet](#not-handled-yet).
 
 ## Fetch sections, not All
 
@@ -83,7 +83,7 @@ The remote access report carries barrier codes, and there is an authorization co
 
 ## Stopping a report
 
-Sending the Exit button (F5, `f2`) on the "Print in Progress" screen stops it at once. The Legend returns to the Print menu and sends no end-of-report mark. `get_reports.py` does this if it is interrupted.
+Sending the Exit button (F5, `f2`) on the "Print in Progress" screen stops it at once. The Legend returns to the Print menu and sends no end-of-report mark. `openspm.py` does this if it is interrupted.
 
 Without Exit, the Legend keeps sending whether or not anything is listening.
 
@@ -95,4 +95,4 @@ Without Exit, the Legend keeps sending whether or not anything is listening.
 
 ## Not handled yet
 
-Trunk Info asks for a trunk type and Ext Info for an extension number before printing (from the programming guide; not tried). `get_reports.py` cannot answer either, so it cannot fetch them on their own.
+Trunk Info asks for a trunk type and Ext Info for an extension number before printing (from the programming guide; not tried). `openspm.py` cannot answer either, so it cannot fetch them on their own.
