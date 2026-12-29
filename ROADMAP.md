@@ -6,6 +6,7 @@ What OpenSPM should do next. An ID stays with its item and is never reused. Prio
 |---|---|---|---|
 | 1 | High | [Back up to a file](#1-back-up-to-a-file) | Planned |
 | 2 | Medium | [Back up to the memory card](#2-back-up-to-the-memory-card) | Planned |
+| 3 | Medium | [Reach 90% user interface functional protocol coverage](#3-user-interface-functional-protocol-coverage) | 27% |
 
 Facts marked "guide" below are from the Release 6.1 system programming guide and have not been tried with OpenSPM.
 
@@ -43,6 +44,23 @@ To find out:
 - How success and failure are reported.
 
 Done when: OpenSPM writes a backup under a chosen name and confirms that it is on the card.
+
+## 3. User interface functional protocol coverage
+
+The share of the programming console's buttons that have been seen doing their job on a real system, not just sending a byte. There are 49: F1 to F10, Menu, More, Inspect, 20 line buttons, Drop, Flash, TopSP, Pause and 12 dialpad keys. WinSPM's own Quit, Convert, Help, Browse and Macro are not counted.
+
+| Buttons | Count | Byte known | Seen working |
+|---|---|---|---|
+| F1 to F10 | 10 | 10 | 10 |
+| Menu, More, Inspect | 3 | 3 | 3 |
+| Line buttons | 20 | 20 | 0 |
+| Dialpad | 12 | 12 | 0 |
+| Drop, Flash, TopSP, Pause | 4 | 4 | 0 |
+| **Total** | **49** | **49 (100%)** | **13 (27%)** |
+
+Screens that take a name should prove the line buttons and the dialpad, which brings it to 45 of 49, or 92%. Item 2 needs one of them for the file name.
+
+Done when: at least 45 of the 49 have been seen working.
 
 ## Care needed
 
