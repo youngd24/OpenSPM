@@ -364,3 +364,278 @@ They change or interrupt the system, by the manuals or by their names. Some ask 
 - **SysRenumber:** all of it
 - **Operator:** Positions
 - **Maintenance:** Upgrd/Instll; under Slot, Busy-Out, Reset, Restore and Demand Test, where System Erase wipes the system's memory; under Port, Busy Out, Restore and Reset
+
+## Map of every menu
+
+The same tree as paths, one line for each menu, without keys or sources. `->` leads to the next menu, `|` separates the choices on one menu, and `[!]` marks what not to open to explore. Choices with menus of their own have their own lines below.
+
+### Main menu and Maintenance
+
+```
+Main -> Sys Program | Backup | Boards | Print Opts | Monitor | Maintenance | Restore [!] | Pass-Thru | Password | Language
+Main -> Sys Program -> Exit -> System Programming
+Main -> Print Opts -> SMDR Port | PC Port
+Main -> Language -> English | French | Spanish
+
+Maintenance -> System | Slot | Port
+Maintenance -> System -> Status | Error Log | Inventory | Access Log | Upgrd/Instll [!] | MW LP Update
+Maintenance -> System -> Error Log -> Last 10 | Permanent | Transient
+Maintenance -> Slot -> 00 -> Status | Auto Test | Demand Test [!]
+Maintenance -> Slot -> 00 -> Demand Test [!] -> Peek | Poke | System Erase
+Maintenance -> Slot -> 01 to 17 -> Status | Busy-Out [!] | Restore [!] | Demand Test [!] | Reset [!]
+Maintenance -> Slot -> 01 to 17 -> Demand Test [!] -> Go | Repeat
+Maintenance -> Slot -> 100D module -> as 01 to 17, and CSU-lpbk | Clock | Error Events
+Maintenance -> Slot -> 100D module -> Error Events -> Current hr | Previous hr
+Maintenance -> Port -> Line/Trunk | Station | RS232 Port1 | RS232 Port2 | Modem
+Maintenance -> Port -> Line/Trunk -> Status | Busy Out [!] | Restore [!]
+Maintenance -> Port -> Station -> Status | Busy Out [!] | Restore [!]
+Maintenance -> Port -> RS232 Port1 -> Reset [!]
+Maintenance -> Port -> RS232 Port2 -> Reset [!]
+Maintenance -> Port -> Modem -> Reset [!]
+```
+
+### System Programming
+
+```
+System Programming -> System | SysRenumber [!] | Operator | LinesTrunks | Extensions | Options | Tables | AuxEquip | NightSrvce
+System Programming -> More -> Labeling | Data | Print | Cntr-Prg | Language
+```
+
+The maps below start from one of these.
+
+### System, SysRenumber and Operator
+
+```
+System -> Restart [!] | SProg Port [!] | Mode [!] | Board Renum [!] | MaintenBusy [!] | Date | Time | Back/Restore
+System -> Restart [!] -> Yes | No
+System -> Mode [!] -> Key | Hybrid/PBX | BehindSwitch
+System -> MaintenBusy [!] -> Enable | Disable
+System -> MaintenBusy [!] -> Enable -> Auto Busy TIE Trunks -> Enable | Disable
+System -> Back/Restore -> Backup | Auto Backup | Restore [!]
+System -> Back/Restore -> Backup -> BACK1 | BACK2 | BACK3 | AUTO.BACK1 | AUTO.BACK2
+System -> Back/Restore -> Auto Backup -> Off | Daily | Weekly
+System -> Back/Restore -> Restore [!] -> BACK1 | BACK2 | BACK3 | AUTO.BACK1 | AUTO.BACK2
+
+SysRenumber [!] -> Default Numbering | Single | Block | NonLocal UDP
+SysRenumber [!] -> Default Numbering -> 2-Digit | 3-Digit | SetUp Space
+SysRenumber [!] -> Single -> Lines | Extensions | Pools | Group Page | GrpCalling | Adjuncts | Park | ARS DialOut | RemoteAccs
+SysRenumber [!] -> Single -> More -> DSS Buttons | ListDirctNo
+SysRenumber [!] -> Block -> Lines | Extensions | Adjuncts
+
+Operator -> Positions [!] | Queued Call | Hold Timer | DLC Hold
+Operator -> Positions [!] -> Direct Line | Queued Call
+Operator -> Queued Call -> Hold Rtrn | HoldRelease | Threshold | ElvatePrior | InQue Alert | Call Types | Msg Center | ExtndComplt | Return Ring
+Operator -> Queued Call -> More -> QCC Backup | Voice Annc
+Operator -> Queued Call -> Hold Rtrn -> Return to Queue | Remain on Hold
+Operator -> Queued Call -> HoldRelease -> Auto Hold | Auto Release
+Operator -> Queued Call -> InQue Alert -> InQue Alert Enable | InQue Alert Disable
+Operator -> Queued Call -> Call Types -> Dial 0 | Follow/Frwd | UnassignDID | ListedNumbr | QCC Ext | Returning | GrpCoverage
+Operator -> Queued Call -> Call Types -> most of these -> Priority | Operator
+Operator -> Queued Call -> ExtndComplt -> Automatic Complete | Manual Complete
+Operator -> Queued Call -> More -> Voice Annc -> Enabled | Disabled
+Operator -> DLC Hold -> Auto Hold Enable | Auto Hold Disable
+```
+
+### LinesTrunks
+
+```
+LinesTrunks -> LS/GS/DS1 | TIE Lines | TT/LS Disc | DID | PRI | Copy | RemoteAccss | Pools | Toll Type
+LinesTrunks -> More -> HoldDiscnct | PrncipalUsr | QCC Prior | QCC Oper | LS-ID Delay | ClockSync | BRI | T1 Data NW | UDP
+
+LinesTrunks -> LS/GS/DS1 -> GS/LS module -> GroundStart | Loop Start | All Ground | All Loop
+LinesTrunks -> LS/GS/DS1 -> DS1 module -> Type | FrameFormat | Suppression | Signaling | Line Comp | ChannelUnit
+LinesTrunks -> LS/GS/DS1 -> DS1 module -> Type -> T1 | PRI
+LinesTrunks -> LS/GS/DS1 -> DS1 module -> Type -> T1 -> GroundStart | Loop Start | TIE | Unequipped | All Ground | All Loop | All TIE | All Unequip
+LinesTrunks -> LS/GS/DS1 -> DS1 module -> Type -> T1 -> More -> DID | S56 Data | All DID | All S56Data
+LinesTrunks -> LS/GS/DS1 -> DS1 module -> Type -> T1 -> TIE or All TIE -> TIE-PBX | Toll | S56 Data
+LinesTrunks -> LS/GS/DS1 -> DS1 module -> Type -> T1 -> More -> S56 Data or All S56Data -> Direction | Intype | Outtype | AnsSupvr | Disconnect | Inmode | Outmode
+LinesTrunks -> LS/GS/DS1 -> DS1 module -> FrameFormat -> D4 Compatible | Extended Super Frame
+LinesTrunks -> LS/GS/DS1 -> DS1 module -> Suppression -> AMI-ZCS | B8ZS
+LinesTrunks -> LS/GS/DS1 -> DS1 module -> Signaling -> Robbed Bit | Common Channel
+LinesTrunks -> LS/GS/DS1 -> DS1 module -> ChannelUnit -> Foreign Exchange | Special Access
+
+LinesTrunks -> TIE Lines -> Direction | Intype | Outtype | E&M Signal | Inmode | Outmode | Dialtone | AnsSupvr | Disconnect
+LinesTrunks -> TIE Lines -> Direction -> Two Way | OutGoing | Incoming
+LinesTrunks -> TIE Lines -> Intype -> Wink | Delay | Immed | Auto
+LinesTrunks -> TIE Lines -> Outtype -> Wink | Delay | Immed | Auto
+LinesTrunks -> TIE Lines -> E&M Signal -> Type 1S | Type 1C | Type 5
+
+LinesTrunks -> TT/LS Disc -> Outmode | LS Disconnect
+LinesTrunks -> TT/LS Disc -> LS Disconnect -> Yes | No
+
+LinesTrunks -> DID -> Block | Type | Disconnect | ExpectDigit | DeleteDigit | Add Digits | Signaling | InvalDstn
+LinesTrunks -> DID -> Type -> Immed | Wink
+LinesTrunks -> DID -> Signaling -> Rotary | Touch Tone
+LinesTrunks -> DID -> InvalDstn -> Send to Backup Extension | Return Fast Busy
+
+LinesTrunks -> Copy -> Single | Block
+
+LinesTrunks -> RemoteAccss -> LinesTrunks | Non-TIE | TIE Lines | BarrierCode | AutoQueuing
+LinesTrunks -> RemoteAccss -> LinesTrunks -> Dedicated | Shared | No Remote
+LinesTrunks -> RemoteAccss -> Non-TIE or TIE Lines -> BarrierCode | Restriction | ARS Restrct | Allow List | DisallowLst
+LinesTrunks -> RemoteAccss -> Non-TIE or TIE Lines -> BarrierCode -> Barrier Code Required | Barrier Code Not Required
+LinesTrunks -> RemoteAccss -> Non-TIE or TIE Lines -> Restriction -> Unrestricted | Outward Restrict | Toll Restrict
+LinesTrunks -> RemoteAccss -> BarrierCode -> SProg/Maint | Code Info | Restriction | ARS Restrct | Allow List | DisallowLst
+LinesTrunks -> RemoteAccss -> BarrierCode -> Code Info -> Code Length | Code Entry
+LinesTrunks -> RemoteAccss -> BarrierCode -> Restriction -> Unrestricted | Outward Restrict | Toll Restrict
+LinesTrunks -> RemoteAccss -> AutoQueuing -> Enable | Disable
+
+LinesTrunks -> More -> ClockSync -> Primary | Secondary | Tertiary
+LinesTrunks -> More -> ClockSync -> Primary, Secondary or Tertiary -> Loop | Local
+LinesTrunks -> More -> BRI -> SPID/DN | Timers
+LinesTrunks -> More -> BRI -> Timers -> T200 | T203 | T303 | T305 | T308
+LinesTrunks -> More -> T1 Data NW -> S56 Dial Plan Routing
+LinesTrunks -> More -> UDP -> SwNum-Single | SwNum-Block
+```
+
+### LinesTrunks, PRI
+
+These start from LinesTrunks.
+
+```
+PRI -> PhoneNumber | B-ChannlGrp | NumbrToSend | Test TelNum | Protocol | DialPlanRtg | OutgoingTbl | SwitchType
+
+PRI -> B-ChannlGrp -> B Channels | Lines | NetworkServ | Copy Number | IncomingRtg
+PRI -> B-ChannlGrp -> NetworkServ -> AT&T Toll | 5ESS Local | MCI Toll | Misc | DMS-100 Local | Legend UDP
+PRI -> B-ChannlGrp -> NetworkServ -> AT&T Toll -> MegacomWATS | ACCUNET SDS | SoftDefNetw | Megacom 800 | MULTIQUEST | LongDistnce
+PRI -> B-ChannlGrp -> NetworkServ -> 5ESS Local -> OUTWATS | 56/64 Digtl | VirtPrivNet | INWATS
+PRI -> B-ChannlGrp -> NetworkServ -> MCI Toll -> MCI PRISM | MCI VNET | MCI 800 | MCI 900
+PRI -> B-ChannlGrp -> NetworkServ -> Misc -> Other | CallByCall
+PRI -> B-ChannlGrp -> NetworkServ -> DMS-100 Local -> DMS-Private | DMS-INWATS | DMS-OUTWATS | DMS-FX | DMS-TieTrk
+PRI -> B-ChannlGrp -> NetworkServ -> Legend UDP -> ElectTandNwk
+PRI -> B-ChannlGrp -> Copy Number -> Copy PhnNum to NumToSend | Do not Copy Phone Number
+PRI -> B-ChannlGrp -> IncomingRtg -> Routing by Dial Plan | Route by Line Appearance | Route Directly to UDP
+
+PRI -> NumbrToSend -> Extension Only | Base Number with Ext. | Line Telephone Number
+
+PRI -> Protocol -> Timers | TEI
+PRI -> Protocol -> Timers -> T200 Timer | T203 Timer | N200 Counter | N201 Counter | K Counter | T303 Timer | T305 Timer | T308 Timer | T309 Timer
+PRI -> Protocol -> Timers -> More -> T310 Timer | T313 Timer | T316 Timer
+
+PRI -> DialPlanRtg -> Service | Patterns | TotalDigits | DeleteDigit | Add Digits
+PRI -> DialPlanRtg -> Service -> AT&T Toll | 5ESS Local | MCI Toll | Misc | DMS-100 Local
+PRI -> DialPlanRtg -> Service -> AT&T Toll -> MegacomWATS | ACCUNET SDS | SoftDefNetw | Megacom 800 | MULTIQUEST | LongDistnce
+PRI -> DialPlanRtg -> Service -> 5ESS Local -> OUTWATS | 56/64 Digtl | VirtPrivNet | INWATS
+PRI -> DialPlanRtg -> Service -> MCI Toll -> MCI PRISM | MCI VNET | MCI 800 | MCI 900
+PRI -> DialPlanRtg -> Service -> Misc -> Other | Any Service | No Service
+PRI -> DialPlanRtg -> Service -> DMS-100 Local -> DMS-Private | DMS-INWATS | DMS-OUTWATS | DMS-FX | DMS-TieTrk
+
+PRI -> OutgoingTbl -> NetwkSelect | SpecialServ | CBC Service
+PRI -> OutgoingTbl -> SpecialServ -> Pattern | Operator | TypeOfNumber | DeleteDigit
+PRI -> OutgoingTbl -> SpecialServ -> Operator -> Local Operator | Presubscribed Carrier | No Operator
+PRI -> OutgoingTbl -> SpecialServ -> TypeOfNumber -> National | International
+PRI -> OutgoingTbl -> CBC Service -> Patterns | Voice/Data | NetworkServ | DeleteDigit
+PRI -> OutgoingTbl -> CBC Service -> Voice/Data -> Voice Only | Data Only | Voice/Data
+PRI -> OutgoingTbl -> CBC Service -> NetworkServ -> AT&T Toll | 5ESS Local | MCI Toll | Misc | DMS-100 Local
+PRI -> OutgoingTbl -> CBC Service -> NetworkServ -> AT&T Toll -> MegacomWATS | ACCUNET SDS | SoftDefNetw | LongDistnce
+PRI -> OutgoingTbl -> CBC Service -> NetworkServ -> 5ESS Local -> OUTWATS | 56/64 Digtl | VirtPrivNet
+PRI -> OutgoingTbl -> CBC Service -> NetworkServ -> MCI Toll -> MCI PRISM | MCI VNET
+PRI -> OutgoingTbl -> CBC Service -> NetworkServ -> Misc -> Other | No Service
+PRI -> OutgoingTbl -> CBC Service -> NetworkServ -> DMS-100 Local -> DMS-Private | DMS-OUTWATS | DMS-FX | DMS-TieTrk
+
+PRI -> SwitchType -> 4ESS | 5ESS | DMS-250 | DMS-100 | DEX600E | Legend-Ntwk | Legend-PBX
+```
+
+### Extensions
+
+Page 2 is one More, page 3 is two.
+
+```
+Extensions -> LinesTrunks | Line Copy | Dial OutCd | Restriction | RestrctCopy | Account | BIS/HFAI | Call PickUp | VoiceSignl
+Extensions -> More -> Ext Status | Group Page | Group Cover | Grp Calling | ARS Restrct | Mic Disable | Remote Frwd | Auth Code | Delay Frwd
+Extensions -> More -> More -> TrkTransfer | Cover Delay | HotLine | DisplayPref | ServiceObs
+
+Extensions -> Line Copy -> Single | Block
+Extensions -> Restriction -> Unrestricted | Outward Restrict | Toll Restrict
+Extensions -> RestrctCopy -> Single | Block
+
+Extensions -> More -> Grp Calling -> Hunt Type | DelayAnnce | GrpCoverage | Message | Queue Alarm | Xtnl Alert | Overflow | Members | Line/Pool
+Extensions -> More -> Grp Calling -> More -> Group Type | Queue Ctrl
+Extensions -> More -> Grp Calling -> Hunt Type -> Circular | Linear | Most Idle
+Extensions -> More -> Grp Calling -> DelayAnnce -> Primary Announcements | Secondary Announcement | Announcement Interval | Repeat Announcement
+Extensions -> More -> Grp Calling -> Queue Alarm -> Alarm Threshold 1 | Alarm Threshold 2 | Alarm Threshold 3
+Extensions -> More -> Grp Calling -> Overflow -> Number Based | Time Based | Prompt Based
+Extensions -> More -> Grp Calling -> More -> Group Type -> Auto Login | Auto Logout | Integ VMI | Generic VMI
+
+Extensions -> More -> More -> Cover Delay -> Primary | Secondary | Group Cover
+Extensions -> More -> More -> DisplayPref -> Calling Name | Calling Num | Both
+Extensions -> More -> More -> ServiceObs -> Observer | Warning | Members
+Extensions -> More -> More -> ServiceObs -> Warning -> Yes | No
+```
+
+### Options
+
+`(?)` marks the two items the guide has and our recordings do not.
+
+```
+Options -> Transfer | CampOn | CallParkRtn | Delay Ring (?) | Callback | Ext Status | SMDR | InsideDial | ReminderSrv
+Options -> More -> Unassigned | BehndSwitch | RecallTimer | Rotary | Cover Delay (?) | Inter-Digit | Ringing Freq | SecDT Timer
+
+Options -> Transfer -> Return Time | One Touch | Audible | Type
+Options -> Transfer -> One Touch -> Transfer | Hold
+Options -> Transfer -> One Touch -> Transfer -> Manual | Automatic
+Options -> Transfer -> Audible -> Music On Hold | Ringback
+Options -> Transfer -> Type -> Voice Announce | Ring
+Options -> Ext Status -> Hotel | GrpCall/CMS
+Options -> SMDR -> Format | Call Length | Call Report | New Page | Auth Code | Talk Time | UDP
+Options -> SMDR -> Format -> Basic SMDR | ISDN SMDR
+Options -> SMDR -> Call Report -> In/Out | Out Only
+Options -> SMDR -> Talk Time -> Enable | Disable
+Options -> SMDR -> UDP -> Log Incoming/Outgoing | Log None
+Options -> InsideDial -> Inside | Outside
+
+Options -> More -> Unassigned -> QCC Queue | Extension | Grp Calling
+Options -> More -> BehndSwitch -> Transfer | Conference | Drop
+Options -> More -> RecallTimer -> 350 ms | 450 ms | 650 ms | 1 sec
+Options -> More -> Rotary -> Delay | No Delay
+Options -> More -> Ringing Freq -> 20Hz | 25Hz
+```
+
+### Tables, AuxEquip and NightSrvce
+
+```
+Tables -> AllowList | AllowTo | Disallow | DisallowTo | ARS | UDP Routing
+Tables -> ARS -> ARS 1+7Dial | ARS Input | Sub A Pools | Sub A FRL | SubA Absorb | Sub A Digit | Sub B Start | Sub B Stop | Sub B Pool
+Tables -> ARS -> More -> Sub B FRL | SubB Absorb | Sub B Digit | SpeclNumber | Dial 0 | Sub A Data | Sub B Data
+Tables -> ARS -> ARS 1+7Dial -> Within Area Code | Not within Area Code
+Tables -> ARS -> ARS Input -> 6-Digit | Area Code | Exchange | 1+7
+Tables -> ARS -> More -> SpeclNumber -> ARS FRL | ARS Digit
+Tables -> ARS -> More -> Dial 0 -> ARS Pool | ARS FRL | ARS Digits
+Tables -> ARS -> More -> Sub A Data or Sub B Data -> Voice Only | Data Only | Voice/Data
+Tables -> UDP Routing -> Pool | FRL | Absorb | Digits | Data
+Tables -> UDP Routing -> Data -> Voice Only | Data Only | Voice/Data
+
+AuxEquip -> MusicOnHold | Ldspkr Pg | Fax | MaintAlarms | VMS/AA | CTI Link
+AuxEquip -> Fax -> Extension | Msg Waiting | Threshold
+AuxEquip -> VMS/AA -> TransferRtn | TT Duration | TT Interval
+
+NightSrvce -> GroupAssign | OutRestrict | Emergency | ExcludeList | Start | Stop | Time Control | Cover Control
+NightSrvce -> GroupAssign -> Extensions | Calling Grp | Lines
+NightSrvce -> Time Control -> On | Off
+NightSrvce -> Cover Control -> Enable | Disable
+```
+
+### Labeling, Data, Print, Cntr-Prg and Language
+
+These are on page 2 of System Programming.
+
+```
+Labeling -> Directory | LinesTrunks | PostMessage | Grp Calling
+Labeling -> Directory -> System | Extension | Personal
+
+Data -> Voice/Data | 2B Data
+
+Print -> All | SysSet-up | Dial Plan | Labels | Trunk Info | T1 Info | PRI Info | RmoteAccess | Oper Info
+Print -> More -> AllowList | AllowListTo | DisallowLst | DisallowTo | ARS | Ext Direct | Sys Direct | Group Page | Ext Info
+Print -> More -> More -> GrpCoverage | Grp Calling | NightServce | Call Pickup | Error Log | Auth Code | BRI Info | NonLcl UDP | Service Obs
+Print -> Trunk Info -> TIE | DID | Loop/Ground | General | S56 Data
+
+Cntr-Prg -> Program Ext | Copy Ext
+
+Language -> SystemLang | Extensions | SMDR | Printer
+Language -> SystemLang -> English | French | Spanish
+Language -> Extensions -> Single | Block
+Language -> Extensions -> Single or Block -> English | French | Spanish
+Language -> SMDR -> English | French | Spanish
+Language -> Printer -> English | French | Spanish
+```
