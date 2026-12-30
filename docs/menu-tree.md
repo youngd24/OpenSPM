@@ -42,7 +42,7 @@ The guide's list of the whole hierarchy is on pages 1-24 to 1-43.
 
 ## System (guide 3-2)
 
-- **Restart** (F1): Yes or No. A cold start
+- **Restart** (F1): Yes or No. A cold start: calls drop, programming is kept (see [backup.md](backup.md#cold-start-and-frigid-start))
 - **SProg Port** (F2): extension number. Ends the session
 - **Mode** (F3): Key, Hybrid/PBX, BehindSwitch
 - **Board Renum** (F4)
@@ -347,7 +347,7 @@ The first level and the items under System were seen live. The rest is from the 
   - MW LP Update (F7, live): not described
 - **Slot** (F2, live): asks for a slot number, 00 to 17 (1991)
   - Slot 00, the processor: Status, Auto Test, Demand Test
-    - Demand Test: Peek, Poke, System Erase
+    - Demand Test: Peek, Poke, System Erase. The Release 6.1 installation manual (555-661-140, page 7-2) gives this same path to System Erase, so it is there on 6.1
   - Any other slot: Status, Busy-Out, Restore, Demand Test, Reset
     - Demand Test: Go, Repeat
   - A 100D module adds CSU-lpbk, Clock, and Error Events (Current hr, Previous hr)

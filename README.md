@@ -53,6 +53,8 @@ python3 openspm.py get-reports --system office All
 | `--system` | `SPM_SYSTEM` | `legend` | folder name that keeps one system's reports apart from another's; `--port` picks the system you talk to |
 | `--data` | `SPM_DATA` | `~/merlin-reports` | where reports are saved |
 
+With more than one system on a computer, give `--port` a name from `/dev/serial/by-id/`. The `ttyUSB` numbers can change after a restart or replug, and two systems on the same release look alike to `--get-sysversion`.
+
 Large reports take many minutes, and All can take hours: fetch the sections you need instead. A report is written to `<name>.partial` as it arrives and becomes `<name>.txt` when complete. If the run is interrupted, the script presses Exit to stop the printing and logs off.
 
 Trunk Info and Ext Info ask a question before printing, which the script cannot answer yet.
