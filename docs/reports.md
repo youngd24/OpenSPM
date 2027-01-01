@@ -81,6 +81,10 @@ The Error Log is worth fetching to see whether anything is wrong. Extension Info
 
 The remote access report carries barrier codes, and there is an authorization code report. Both print in clear text (the system programming guide's samples show barrier codes). Treat every report as private.
 
+## When to print
+
+The guide advises against printing while the system handles more than 100 calls an hour.
+
 ## Stopping a report
 
 Sending the Exit button (F5, `f2`) on the "Print in Progress" screen stops it at once. The Legend returns to the Print menu and sends no end-of-report mark. `openspm.py` does this if it is interrupted.

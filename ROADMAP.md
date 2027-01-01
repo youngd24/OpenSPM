@@ -42,7 +42,7 @@ What we know (guide):
 
 To find out:
 
-- The screens, and the bytes for typing a file name. On the console, letters past F are typed with the line buttons.
+- The screens, and the bytes for typing a file name. On the console, the dialpad gives the letters A to F, and line buttons 1 to 20 give G to Z (guide).
 - How success and failure are reported.
 
 Done when: OpenSPM writes a backup under a chosen name and confirms that it is on the card.

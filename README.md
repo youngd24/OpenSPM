@@ -34,7 +34,7 @@ To fetch reports it presses only Sys Program, Exit, More, Print, the report's na
 - A serial cable from a Linux machine to the Legend's Admin port (a 355A adapter and a USB serial cable work).
 - Python 3 on that machine. Nothing else to install.
 - Print Opts on the Legend set to PC Port.
-- Nothing else using the serial port.
+- Nothing else using the serial port. If WinSPM runs in a virtual machine on the same computer, shut it down first: once it has connected, it goes on reading the port and takes the replies. OpenSPM may not be able to warn you, because it cannot always see another user's open port.
 
 ## Use
 
@@ -62,6 +62,8 @@ Trunk Info and Ext Info ask a question before printing, which the script cannot 
 ## Working on it
 
 The tests need no phone system: `python3 -m unittest`. The code that talks to the Legend is in `spm/`, ready for the next subcommand to use.
+
+To learn something new about the protocol by watching WinSPM do it, see [tools/winspm](tools/winspm/README.md).
 
 ## Your reports are sensitive
 

@@ -2,3 +2,10 @@
 merlin-reports/
 reports/
 __pycache__/
+
+# Recordings and screenshots made by tools/winspm hold the same.
+*.strace
+*.jsonl
+tools/winspm/*.png
+tools/winspm/record.err
+tools/winspm/record.pid
